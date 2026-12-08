@@ -46,21 +46,28 @@ Commit message:
 ## Iteration 3
 
 Final behavior:
--
+- findResult now covers three cases:
+
+- Normal array: returns the largest value. For {4, 7, 2, 9, 5} it returns 9. This also works when every number is negative, because the method starts with the first element and not 0.
+- Empty array: returns Integer.MIN_VALUE (-2147483648).
+- null: throws an IllegalArgumentException with the message "Array must not be null."
 
 What was fixed:
--
+- testEmptyArray was the only test that failed in Iteration 2. The old code checked numbers == null || numbers.length == 0 in a single line and threw an exception for both, so the method crashed before it could return a value. This time the null check and the empty check are separate. An empty array now returns Integer.MIN_VALUE, which is what the test expected, and all 4 tests pass.
 
 What you learned:
--
+- The AI only does what the prompt asks. When it isn't told what to do in a case, it picks its own behavior, and that choice may not match what the tests expect. In Iteration 2 my prompt never said what should happen with an empty array, so the AI decided to throw an error. Once I added that one sentence to the prompt, the last test passed. I also learned that the tests work like a specification: they show what the code should do, including edge cases like empty arrays. Reading the failure message showed me the difference between a wrong answer and a crash, and that told me exactly what to fix.
 
 Commit message:
--
+- Iteration 3: final version passing all tests
 
 ---
 
 ## Final Reflection
 
 - How did AI responses change across prompts?
+- The AI's code improved each time my prompt got more specific. In Iteration 1 the code didn't do what the tests expected, and 0 tests passed. In Iteration 2 I asked for "a method that returns the largest integer in an array." The AI then wrote a correct largest-value method and 3 of 4 tests passed. It also chose on its own to throw an exception for an empty array, because my prompt never said what to do in that case. In Iteration 3 I told it to return Integer.MIN_VALUE for an empty array, and it changed only that part, keeping the rest of the method the same. The AI filled any gap in my prompt with a guess, and the guess wasn't always what I needed.
 - How did testing affect your changes?
+- The tests showed me exactly what to change next, so I didn't have to guess. After Iteration 2 the results pointed to testEmptyArray, and the error message showed that the method crashed with an IllegalArgumentException where the test expected a number. That told me the problem was how the code handled empty arrays, and the largest-value logic itself was fine. Before running each test, I predicted the result, which made me read the code carefully first. I also learned that the tests describe what the code is supposed to do, including edge cases I hadn't thought about when I wrote my first prompt.
 - What did version control help you understand?
+- Committing after each iteration gave me a record of how the code changed and why. Each commit message said what that version did, such as "largest value implementation" and then "final version passing all tests." Looking back at the commits lets me see which change fixed which problem. If a later change had broken something, I could have gone back to a version that worked. Version control turned the lab into a step-by-step history where I could compare each version and its test results with the next.

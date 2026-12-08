@@ -1,8 +1,11 @@
 public class NumberProgram {
 
     public static int findResult(int[] numbers) {
-        if (numbers == null || numbers.length == 0) {
-            throw new IllegalArgumentException("Array must not be null or empty");
+        if (numbers == null) {
+            throw new IllegalArgumentException("Array must not be null");
+        }
+        if (numbers.length == 0) {
+            return Integer.MIN_VALUE;      // empty array: no largest value
         }
 
         int max = numbers[0];              // start with the first element
