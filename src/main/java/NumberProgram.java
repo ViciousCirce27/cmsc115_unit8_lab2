@@ -1,9 +1,17 @@
 public class NumberProgram {
 
-    public static int findResult(int[] values) {
-        int result = 0;
-        // logic goes here once we know what "result" means
-        return result;
+    public static int findResult(int[] numbers) {
+        if (numbers == null || numbers.length == 0) {
+            throw new IllegalArgumentException("Array must not be null or empty");
+        }
+
+        int max = numbers[0];              // start with the first element
+        for (int i = 1; i < numbers.length; i++) {
+            if (numbers[i] > max) {
+                max = numbers[i];          // found a bigger one, so remember it
+            }
+        }
+        return max;
     }
 
     public static void main(String[] args) {

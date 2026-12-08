@@ -30,16 +30,16 @@ Commit message:
 ## Iteration 2
 
 What changed:
--
+- The new prompt asked for "a Java method that returns the largest integer in an array." The AI's method begins with max set to the first element. It then loops through the rest of the array and replaces max whenever it finds a bigger number. If the array is null or empty, it throws an IllegalArgumentException. The AI named the method findMax, but main and the tests call findResult, so I renamed it to findResult to match.
 
 What improved:
--
+- Iteration 1 had 0 tests passing. Now 3 of 4 pass: testBasicArray, testSingleValue, and testNegativeNumbers. The method finds the largest value correctly, and that includes arrays where every number is negative, because it starts from the first element and not from 0.
 
 What still failed and why:
--
+- testEmptyArray still fails, which is what I predicted. The test expected the method to return Integer.MIN_VALUE (-2147483648) for an empty array. Instead, line 5 throws an IllegalArgumentException with the message "Array must not be null or empty." throw stops the method before it ever reaches return, so the test got a crash and not a number. My prompt never said what to do with an empty array, so the AI picked its own behavior, and it didn't match what the test wanted.
 
 Commit message:
--
+- Iteration 2: largest value implementation
 
 ---
 
